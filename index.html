@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>login.ninja — Private Identity Infrastructure</title>
+
+  <meta
+    name="description"
+    content="login.ninja — Una nueva capa para identidad digital, privacidad y control de acceso. Próximamente."
+  />
+
+  <meta name="theme-color" content="#0B1018" />
+
+  <style>
+    :root {
+      --bg: #0B1018;
+      --bg-soft: #101722;
+      --text: #F4F8FB;
+      --muted: #8F9AA8;
+      --cyan: #23B8FF;
+      --green: #20E38C;
+      --border: rgba(255, 255, 255, 0.09);
+      --glass: rgba(255, 255, 255, 0.035);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(
+          circle at 20% 20%,
+          rgba(35, 184, 255, 0.10),
+          transparent 35%
+        ),
+        radial-gradient(
+          circle at 80% 75%,
+          rgba(32, 227, 140, 0.08),
+          transparent 35%
+        ),
+        var(--bg);
+
+      color: var(--text);
+      font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+
+    header {
+      padding: 28px 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-placeholder {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      position: relative;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(35, 184, 255, 0.18),
+          rgba(32, 227, 140, 0.12)
+        );
+      border: 1px solid rgba(35, 184, 255, 0.25);
+      display: grid;
+      place-items: center;
+    }
+
+    .logo-placeholder::before {
+      content: "N";
+      font-weight: 800;
+      font-size: 17px;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-gradient {
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px rgba(32, 227, 140, 0.6);
+    }
+
+    /* HERO */
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero {
+      padding: 85px 0 110px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      padding: 8px 13px;
+      border-radius: 999px;
+
+      background: var(--glass);
+      border: 1px solid var(--border);
+
+      color: #B8C3CF;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+
+      margin-bottom: 28px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+    }
+
+    h1 {
+      max-width: 930px;
+      margin: 0 auto;
+
+      font-size: clamp(48px, 8vw, 92px);
+      line-height: 0.98;
+      letter-spacing: -4px;
+      font-weight: 750;
+    }
+
+    h1 .gradient {
+      background: linear-gradient(
+        90deg,
+        var(--cyan) 0%,
+        #24d3c1 50%,
+        var(--green) 100%
+      );
+
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      max-width: 690px;
+      margin: 31px auto 0;
+
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.65;
+      font-weight: 400;
+    }
+
+    .lead strong {
+      color: #CBD4DD;
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 38px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      min-height: 50px;
+      padding: 0 23px;
+      border-radius: 12px;
+
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+
+      font-size: 14px;
+      font-weight: 600;
+
+      transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(100deg, var(--cyan), var(--green));
+      color: #071017;
+      box-shadow: 0 10px 35px rgba(32, 227, 140, 0.12);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: #C7D0D9;
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: rgba(35, 184, 255, 0.28);
+    }
+
+    /* CONCEPTS */
+
+    .concepts {
+      max-width: 840px;
+      margin: 80px auto 0;
+      padding-top: 34px;
+
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+
+      border-top: 1px solid var(--border);
+    }
+
+    .concept {
+      padding: 16px 20px;
+      position: relative;
+    }
+
+    .concept:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 20%;
+      right: 0;
+      height: 60%;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .concept-title {
+      font-size: 13px;
+      color: #D9E2EA;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .concept-text {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* DECORATION */
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      opacity: 0.12;
+    }
+
+    .orb-one {
+      width: 300px;
+      height: 300px;
+      background: var(--cyan);
+      top: -120px;
+      left: -120px;
+    }
+
+    .orb-two {
+      width: 300px;
+      height: 300px;
+      background: var(--green);
+      right: -150px;
+      bottom: -100px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 22px 0 30px;
+    }
+
+    .footer-inner {
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+
+      color: #66717D;
+      font-size: 12px;
+    }
+
+    .footer-right {
+      display: flex;
+      gap: 18px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+      header {
+        padding-top: 22px;
+      }
+
+      .container {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .status {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 70px;
+        padding-bottom: 75px;
+      }
+
+      h1 {
+        letter-spacing: -2.5px;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+
+      .concepts {
+        grid-template-columns: 1fr;
+        margin-top: 58px;
+      }
+
+      .concept {
+        padding: 18px 10px;
+      }
+
+      .concept:not(:last-child)::after {
+        top: auto;
+        bottom: 0;
+        left: 10%;
+        right: auto;
+        width: 80%;
+        height: 1px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="orb orb-one"></div>
+  <div class="orb orb-two"></div>
+
+  <header>
+    <div class="container nav">
+
+      <a href="/" class="brand" aria-label="login.ninja">
+        <!-- Sustituir este div por <img src="/assets/login-ninja-logo.svg"> cuando tengas el logo -->
+        <div class="logo-placeholder"></div>
+
+        <span>
+          login<span class="brand-gradient">.ninja</span>
+        </span>
+      </a>
+
+      <div class="status">
+        <span class="status-dot"></span>
+        En desarrollo
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Private identity infrastructure
+        </div>
+
+        <h1>
+          Your identity.<br>
+          <span class="gradient">Under your control.</span>
+        </h1>
+
+        <p class="lead">
+          Estamos construyendo una nueva capa para gestionar
+          <strong>identidad digital, alias, acceso y privacidad</strong>
+          sin entregar más información de la necesaria.
+        </p>
+
+        <div class="actions">
+
+          <a
+            href="mailto:hello@login.ninja"
+            class="btn-primary"
+          >
+            Contactar
+          </a>
+
+          <a
+            href="#vision"
+            class="btn-secondary"
+          >
+            Qué estamos construyendo
+          </a>
+
+        </div>
+
+        <div class="concepts" id="vision">
+
+          <div class="concept">
+            <div class="concept-title">Identity</div>
+            <div class="concept-text">
+              Reduce la exposición de tu identidad real.
+            </div>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title">Access</div>
+            <div class="concept-text">
+              Controla cómo accedes y quién puede identificarte.
+            </div>
+          </div>
+
+          <div class="concept">
+            <div class="concept-title">Privacy</div>
+            <div class="concept-text">
+              Comparte únicamente los datos estrictamente necesarios.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+
+      <div>
+        © 2026 login.ninja
+      </div>
+
+      <div class="footer-right">
+        <span>Security</span>
+        <span>Privacy</span>
+        <span>Control</span>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
